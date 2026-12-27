@@ -119,6 +119,10 @@ export interface SocialLink {
   href: string;
 }
 
+export function sitePath(path: string) {
+  return import.meta.env.BASE_URL + path.replace(/^\/+/, '');
+}
+
 export const PROFILE = {
   name: 'Agam Singh',
   titleLine: 'Full-Stack Developer & AI Engineer',
@@ -149,7 +153,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const PUBLICATION: PublicationData = {
-  pdf: '/Campus-Navigation-Research.pdf',
+  pdf: sitePath('Campus-Navigation-Research.pdf'),
   title: 'Smart Navigation System for an Educational Institute',
   authors: ['Priya Chauhan', 'Garima Yadav', 'Agam Singh', 'Preevanti Singh'],
   department: 'Department of Physics and Computer Science',
@@ -968,7 +972,7 @@ export const NAV_LINKS = [
 ] as const;
 
 export function projectPath(slug: ProjectSlug) {
-  return '/projects/' + slug + '/';
+  return sitePath('projects/' + slug + '/');
 }
 
 export function getProjectBySlug(slug: string): ProjectCaseStudy | undefined {

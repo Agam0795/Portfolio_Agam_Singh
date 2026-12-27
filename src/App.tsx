@@ -22,7 +22,6 @@ import {
   Camera,
 } from 'lucide-react';
 import { Navbar } from './components/Navbar';
-import { SocialIcon } from './components/SocialIcon';
 import { ProjectVisual } from './components/ProjectVisuals';
 import { ResumeContent } from './components/ResumeContent';
 import { ProjectPage } from './pages/ProjectPage';
@@ -37,7 +36,9 @@ import {
   SOCIAL_LINKS,
   getProjectBySlug,
   projectPath,
+  sitePath,
 
+  type ProjectCaseStudy,
   type ProjectSlug,
 } from './data/portfolio';
 
@@ -88,7 +89,7 @@ function Hero() {
       </div>
       <img
         className="studio"
-        src="/agra-studio.webp"
+        src={sitePath('agra-studio.webp')}
         alt="Illustration of a coding desk overlooking the Taj Mahal in Agra"
         width="1536"
         height="1024"
@@ -373,7 +374,7 @@ function Contact() {
             <h2>
               Let’s <em>talk.</em>
             </h2>
-            <p>I’m looking for an internship in full-stack development or AI engineering.</p><a className="download-resume" href="/Agam-Singh-Resume.pdf" download><Download size={17}/>Download Resume</a>
+            <p>I’m looking for an internship in full-stack development or AI engineering.</p><a className="download-resume" href={sitePath('Agam-Singh-Resume.pdf')} download><Download size={17}/>Download Resume</a>
           </div>
           <div className="contact-links">
             <div>

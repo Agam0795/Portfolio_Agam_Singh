@@ -3,5 +3,6 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  base: process.env.GITHUB_PAGES === 'true' ? '/Portfolio_Agam_Singh/' : '/',
   plugins: [react(), tailwindcss()],
 });
