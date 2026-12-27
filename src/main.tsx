@@ -1,0 +1,31 @@
+import { StrictMode } from 'react';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import App from './App';
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/fraunces/standard.css';
+import '@fontsource-variable/fraunces/standard-italic.css';
+import { getProjectBySlug, projectPath } from './data/portfolio';
+import './index.css';
+import './projects.css';
+
+// Keep previously shared fragment URLs working after moving to static project pages.
+function redirectLegacyLink() {
+  const legacy = location.hash.match(/^#\/projects\/([^/]+)\/?$/);
+  if (legacy) {
+    const project = getProjectBySlug(legacy[1]);
+    location.replace(project ? projectPath(project.slug) : '/#projects');
+  } else if (location.hash === '#about') location.replace('/#education');
+}
+redirectLegacyLink();
+window.addEventListener('hashchange', redirectLegacyLink);
+
+const slug = location.pathname.match(/^\/projects\/([^/]+)(?:\/(?:index\.html)?)?$/)?.[1];
+const project = slug ? getProjectBySlug(slug) : undefined;
+const app = (
+  <StrictMode>
+    <App project={project} />
+  </StrictMode>
+);
+const root = document.getElementById('root')!;
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);
