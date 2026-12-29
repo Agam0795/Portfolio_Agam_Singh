@@ -10,8 +10,10 @@ const escape = (text) =>
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;');
 // The public project URL is the default. Set SITE_URL when deploying on a custom domain.
-const origin = new URL(process.env.SITE_URL || 'https://portfolio-agam-singh.vercel.app').origin;
+const pagesBuild = process.env.GITHUB_PAGES === 'true';
+const origin = pagesBuild ? 'https://agam0795.github.io/Portfolio_Agam_Singh' : new URL(process.env.SITE_URL || 'https://portfolio-agam-singh.vercel.app').origin;
 const server = await createServer({
+  base: pagesBuild ? '/Portfolio_Agam_Singh/' : '/',
   server: { middlewareMode: true, hmr: false },
   appType: 'custom',
   optimizeDeps: { noDiscovery: true },
@@ -36,7 +38,7 @@ try {
     knowsAbout: SKILL_CATEGORIES.flatMap((group) => group.skills),
   };
   for (const project of [undefined, ...PROJECTS]) {
-    const folder = 'dist' + (project ? projectPath(project.slug) : '/');
+    const folder = 'dist/' + (project ? 'projects/' + project.slug + '/' : '');
     const markup = renderToString(createElement(App, { project }));
     let html = template.replace(mount, () => '<div id="root">' + markup + '</div>');
     if (project) {
@@ -87,11 +89,11 @@ try {
   await writeFile('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + origin + '/sitemap.xml\n');
   const audioPath = projectPath('intelligent-audio-separation');
   for (const slug of audioAliases) {
-    const folder = 'dist' + projectPath(slug);
+    const folder = 'dist/projects/' + slug + '/';
     await mkdir(folder, { recursive: true });
     await writeFile(
       folder + 'index.html',
-      '<!doctype html><html lang="en"><meta charset="utf-8"><link rel="icon" href="/as.svg"><meta http-equiv="refresh" content="0;url=' +
+      '<!doctype html><html lang="en"><meta charset="utf-8"><link rel="icon" href="../../as.svg"><meta http-equiv="refresh" content="0;url=' +
         audioPath +
         '"><title>Audio Engineering</title><a href="' +
         audioPath +

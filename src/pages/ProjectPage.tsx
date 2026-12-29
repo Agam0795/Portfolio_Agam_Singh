@@ -21,6 +21,7 @@ import { SocialIcon } from '../components/SocialIcon';
 import {
   PROJECTS,
   PUBLICATION,
+  sitePath,
   projectPath,
   type ProjectCaseStudy,
   type DiagramNode,
@@ -264,7 +265,7 @@ function CampusEvidence() {
             loading="lazy"
             width="1381"
             height="380"
-            src="/campusnav-search.png"
+            src={sitePath('campusnav-search.png')}
             alt="Quick Find search for a faculty office by name in CampusNav"
           />
           <figcaption>Paper, Figure 6 &nbsp; / &nbsp; Quick Find</figcaption>
@@ -274,7 +275,7 @@ function CampusEvidence() {
             loading="lazy"
             width="1365"
             height="364"
-            src="/campusnav-route.jpeg"
+            src={sitePath('campusnav-route.jpeg')}
             alt="CampusNav walking route on the campus map"
           />
           <figcaption>Paper, Figure 8 &nbsp; / &nbsp; Walking directions</figcaption>
@@ -285,7 +286,7 @@ function CampusEvidence() {
           loading="lazy"
           width="1167"
           height="868"
-          src="/campusnav-comparison.jpeg"
+          src={sitePath('campusnav-comparison.jpeg')}
           alt="Side-by-side A* and Dijkstra search areas in the CampusNav algorithm visualizer"
         />
         <figcaption>
@@ -317,7 +318,7 @@ function OceanEvidence() {
       <figure>
         <img
           loading="lazy"
-          src="/ocean-run.png"
+          src={sitePath('ocean-run.png')}
           width="1255"
           height="1099"
           alt="Ocean simulator showing a 40 by 40 grid with three connected routes and the scenario controls"
@@ -334,7 +335,7 @@ export function ProjectPage({ project: p }: CaseProps) {
   const position = PROJECTS.findIndex((item) => item.slug === p.slug);
   return (
     <article className={'study wrap tone-' + p.tone}>
-      <a href="/#projects" className="text-link back">
+      <a href={sitePath('') + '#projects'} className="text-link back">
         <ArrowLeft size={17} />
         All projects
       </a>
@@ -437,7 +438,7 @@ export function ProjectPage({ project: p }: CaseProps) {
                 loading="lazy"
                 width="852"
                 height="480"
-                src="/irrigation-probe.jpg"
+                src={sitePath('irrigation-probe.jpg')}
                 alt="An Arduino, relay and pump reservoir wired to a soil probe in a plant pot"
               />
               <figcaption>Hardware demo · 00:04 &nbsp; / &nbsp; Probe, relay and pump setup</figcaption>
@@ -447,7 +448,7 @@ export function ProjectPage({ project: p }: CaseProps) {
                 loading="lazy"
                 width="852"
                 height="480"
-                src="/irrigation-water.jpg"
+                src={sitePath('irrigation-water.jpg')}
                 alt="Water flows through a tube into the pot beside the moisture sensor"
               />
               <figcaption>

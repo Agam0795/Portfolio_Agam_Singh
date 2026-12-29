@@ -1,10 +1,12 @@
+import { sitePath } from '../data/portfolio';
+
 // The small moving details share the print's original coordinate system.
 export function Studio() {
   return (
     <div className="studio">
       <img
-        src="/agra-1536.webp"
-        srcSet="/agra-768.webp 768w, /agra-1536.webp 1536w"
+        src={sitePath('agra-1536.webp')}
+        srcSet={sitePath('agra-768.webp') + ' 768w, ' + sitePath('agra-1536.webp') + ' 1536w'}
         sizes="(max-width: 760px) 88vw, (min-width: 1440px) 630px, 45vw"
         alt="A developer’s desk overlooking the Yamuna and Taj Mahal in Agra"
         width="1536"

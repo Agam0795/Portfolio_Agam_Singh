@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Rosette } from './Studio';
-import { NAV_LINKS } from '../data/portfolio';
+import { NAV_LINKS, sitePath } from '../data/portfolio';
 
 export function Navbar({ inProject }: { inProject: boolean }) {
   const [active, setActive] = useState('');
   const header = useRef<HTMLElement>(null);
-  const home = inProject ? '/' : '';
+  const home = inProject ? sitePath('') : '';
 
   useEffect(() => {
     if (inProject) return;

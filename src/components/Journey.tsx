@@ -6,6 +6,7 @@ import {
   PROFILE,
   PROJECTS,
   getProjectBySlug,
+  sitePath,
   projectPath,
   type ProjectSlug,
 } from '../data/portfolio';
@@ -126,7 +127,7 @@ function PassportProfile() {
       <div className="pp-id">
         <div className="pp-portrait">
           <img
-            src="/passport/agam-singh.webp"
+            src={sitePath('passport/agam-singh.webp')}
             alt={PROFILE.name}
             width="1584"
             height="1560"

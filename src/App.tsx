@@ -40,6 +40,7 @@ import {
   SKILL_CATEGORIES,
   SOCIAL_LINKS,
   getProjectBySlug,
+  sitePath,
   projectPath,
   type ProjectSlug,
   type ProjectCaseStudy,
@@ -367,7 +368,7 @@ function Contact() {
               Let’s <em>talk.</em>
             </h2>
             <p>I’m looking for an internship in full-stack development or AI engineering.</p>
-            <a className="download-resume" href="/Agam-Singh-Resume.pdf" download>
+            <a className="download-resume" href={sitePath('Agam-Singh-Resume.pdf')} download>
               <Download size={17} />
               Download Resume
             </a>
