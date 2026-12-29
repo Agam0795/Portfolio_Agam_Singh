@@ -10,8 +10,12 @@ import {
   Layers3,
   ScanLine,
   Waypoints,
+  Route,
+  Square,
 } from 'lucide-react';
-import { Fragment } from 'react';
+import { Fragment, useState, useEffect } from 'react';
+import { Exhibit, ExhibitCaption } from '../components/Exhibits';
+import { SearchComparison } from '../components/SearchComparison';
 import { ProjectVisual } from '../components/ProjectVisuals';
 import { SocialIcon } from '../components/SocialIcon';
 import {
@@ -44,7 +48,8 @@ function References({ project: p }: CaseProps) {
       )}
       {p.liveUrl && (
         <a className="text-link" href={p.liveUrl} target="_blank" rel="noreferrer">
-          Hosted prototype (sign-in required) <ArrowUpRight size={16} />
+          {p.requiresLogin ? 'Hosted prototype (sign-in required)' : 'Try the simulator'}{' '}
+          <ArrowUpRight size={16} />
         </a>
       )}
     </div>
@@ -79,9 +84,29 @@ function Wire({ split, merge }: { split: boolean; merge: boolean }) {
 }
 
 function Architecture({ project: p }: CaseProps) {
+  const [stageIndex, setStageIndex] = useState(-1);
+  const tracing = stageIndex >= 0;
+  useEffect(() => {
+    if (!tracing) return;
+    const timer = window.setTimeout(
+      () => setStageIndex(stageIndex + 1 === p.architecture.length ? -1 : stageIndex + 1),
+      1100,
+    );
+    return () => window.clearTimeout(timer);
+  }, [stageIndex, tracing, p]);
+
   return (
     <figure className="architecture" aria-labelledby="architecture-heading">
-      <div className="graph">
+      <div className="diagram-title">
+        <h2 id="architecture-heading">
+          System <em>architecture</em>
+        </h2>
+        <button className="trace" onClick={() => setStageIndex(tracing ? -1 : 0)}>
+          {tracing ? <Square size={15} /> : <Route size={17} />}
+          {tracing ? 'Stop' : 'Trace flow'}
+        </button>
+      </div>
+      <div className="graph" data-tracing={tracing}>
         {p.architecture.map((stage, i) => {
           if (!stage) return null;
           const split = Array.isArray(stage[0]);
@@ -92,7 +117,7 @@ function Architecture({ project: p }: CaseProps) {
           return (
             <Fragment key={i}>
               {i > 0 && <Wire split={split} merge={Array.isArray(p.architecture[i - 1]?.[0])} />}
-              <div className={split ? 'stage fork' : 'stage'}>
+              <div className={split ? 'stage fork' : 'stage'} data-lit={tracing && i <= stageIndex}>
                 {nodes.map(([label, detail]) => (
                   <div className="station" key={label}>
                     <div className="node">
@@ -131,6 +156,42 @@ function Workflow({ project: p }: CaseProps) {
   );
 }
 
+function AudioModules() {
+  const modules = [
+    [
+      'intelligent-audio-separation',
+      'Audio Separation',
+      'I connected a Flask upload service to FFmpeg and Spleeter. TensorFlow estimates a vocal stem and an instrumental stem. The waveform locates transients, while a spectrogram shows how frequencies change over the same passage.',
+    ],
+    [
+      'vocal-separate',
+      'Vocal Separation',
+      'For local export, FFmpeg decodes the input to PCM samples. Flask serves the resulting vocals and backing track as separate WAV downloads. I pinned Python 3.10, Spleeter 2.4 and TensorFlow 2.9.3 to keep the model runtime reproducible.',
+    ],
+    [
+      'speech-enhancement-system',
+      'Speech Enhancement',
+      'The React and TypeScript interface uses the Web Audio API for listening tests. Flask and Express connect it to the Python and Java 17 processing services. I compare spectral subtraction and Wiener filtering on the same noisy clip, listening for residual hiss and loss of consonant detail.',
+    ],
+  ] as const;
+  return (
+    <section className="modules">
+      <h2>
+        Three <em>modules</em>
+      </h2>
+      {modules.map(([slug, name, description], i) => (
+        <article key={slug}>
+          <ProjectVisual slug={slug} />
+          <div>
+            <span className="eyebrow">Module 0{i + 1} · Illustration</span>
+            <h3>{name}</h3>
+            <p>{description}</p>
+          </div>
+        </article>
+      ))}
+    </section>
+  );
+}
 function CampusEvidence() {
   const b = PUBLICATION.benchmarks;
   return (
@@ -139,7 +200,7 @@ function CampusEvidence() {
         Research <em>results</em>
       </h2>
       <p>
-        We compared the searches on the same start and end points across{' '}
+        I compared the searches on the same start and end points across{' '}
         {b.totalWalkable.toLocaleString('en-US')} walkable cells. Both routes cost {b.routeCost} grid
         units.
       </p>
@@ -280,15 +341,15 @@ export function ProjectPage({ project: p }: CaseProps) {
       <header>
         <div>
           <div className="eyebrow">
-            Project {p.index} &nbsp; / &nbsp; {p.domain}
+            Case study {p.index} &nbsp; / &nbsp; {p.domain}
           </div>
           <h1>{p.shortTitle ?? p.title}</h1>
           <p className="lead">{p.tagline}</p>
           <References project={p} />
         </div>
         <figure>
-          <ProjectVisual slug={p.slug} />
-          <figcaption>Illustration &nbsp; / &nbsp; {p.subtitle}</figcaption>
+          <Exhibit slug={p.slug} />
+          <ExhibitCaption slug={p.slug} subtitle={p.subtitle} />
         </figure>
       </header>
       <dl className="facts">
@@ -297,7 +358,7 @@ export function ProjectPage({ project: p }: CaseProps) {
           <dd>{p.role}</dd>
         </div>
         <div>
-          <dt>Project</dt>
+          <dt>Status &amp; timeline</dt>
           <dd>
             {p.status}
             {p.period !== p.status && ' · ' + p.period}
@@ -331,10 +392,8 @@ export function ProjectPage({ project: p }: CaseProps) {
           <p>{p.contribution}</p>
         </div>
       </section>
+      {p.slug === 'intelligent-audio-separation' && <AudioModules />}
       <section className="system">
-        <h2 id="architecture-heading">
-          System <em>architecture</em>
-        </h2>
         <Architecture project={p} />
         <div className="engineering">
           <div>
@@ -360,8 +419,44 @@ export function ProjectPage({ project: p }: CaseProps) {
         </h2>
         <Workflow project={p} />
       </section>
-      {p.hasPaper && <CampusEvidence />}
+      {p.hasPaper && (
+        <>
+          <CampusEvidence />
+          <SearchComparison />
+        </>
+      )}
       {p.slug === 'ocean-navigation-visualizer' && <OceanEvidence />}
+      {p.slug === 'smart-automated-irrigation' && (
+        <section className="evidence hardware">
+          <h2>
+            Hardware <em>in operation</em>
+          </h2>
+          <div className="paper-images">
+            <figure>
+              <img
+                loading="lazy"
+                width="852"
+                height="480"
+                src="/irrigation-probe.jpg"
+                alt="An Arduino, relay and pump reservoir wired to a soil probe in a plant pot"
+              />
+              <figcaption>Hardware demo · 00:04 &nbsp; / &nbsp; Probe, relay and pump setup</figcaption>
+            </figure>
+            <figure>
+              <img
+                loading="lazy"
+                width="852"
+                height="480"
+                src="/irrigation-water.jpg"
+                alt="Water flows through a tube into the pot beside the moisture sensor"
+              />
+              <figcaption>
+                Hardware demo · 00:23 &nbsp; / &nbsp; Water entering the soil beside the probe
+              </figcaption>
+            </figure>
+          </div>
+        </section>
+      )}
       <section className="tradeoffs">
         <h2>
           Engineering <em>decisions</em>

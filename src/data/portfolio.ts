@@ -43,6 +43,7 @@ export interface ProjectCaseStudy {
   stack: string[];
   demoUrl?: string;
   liveUrl?: string;
+  requiresLogin?: boolean;
   githubUrl?: string;
   hasPaper?: boolean;
   tone: 'sky' | 'cream' | 'sage' | 'ivory';
@@ -75,7 +76,7 @@ export interface PublicationData {
 }
 
 export interface SkillCategory {
-  id: 'languages' | 'web' | 'databases' | 'ai' | 'cs';
+  id: 'languages' | 'web' | 'databases' | 'tools' | 'ai' | 'cs';
   title: string;
   skills: string[];
 }
@@ -113,7 +114,7 @@ export interface AwardItem {
 }
 
 export interface SocialLink {
-  id: 'github' | 'linkedin' | 'x' | 'instagram';
+  id: 'github' | 'linkedin' | 'x' | 'instagram' | 'whatsapp';
   label: string;
   handle: string;
   href: string;
@@ -126,6 +127,8 @@ export const PROFILE = {
   degree: 'B.Sc. (Hons.) Computer Science',
   expectedGraduation: 'May 2027',
   location: 'Agra, India',
+  address: '42, Sant Vihar Dayalbagh, Agra-5 Uttar Pradesh',
+  gender: 'Male',
   email: 'agam16042006@gmail.com',
   phone: '(+91) 8630932915',
   phoneHref: '+918630932915',
@@ -136,8 +139,8 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     id: 'linkedin',
     label: 'LinkedIn',
-    handle: 'in/agamsingh0795',
-    href: 'https://linkedin.com/in/agamsingh0795',
+    handle: 'in/agam0795',
+    href: 'https://www.linkedin.com/in/agam0795',
   },
   { id: 'x', label: 'X', handle: '@Agam_Singh13', href: 'https://x.com/Agam_Singh13' },
   {
@@ -145,6 +148,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: 'Instagram',
     handle: '@agam_0795',
     href: 'https://instagram.com/agam_0795',
+  },
+  {
+    id: 'whatsapp',
+    label: 'WhatsApp',
+    handle: PROFILE.phone,
+    href: 'https://wa.me/' + PROFILE.phoneHref.replace(/\D/g, ''),
   },
 ];
 
@@ -155,7 +164,7 @@ export const PUBLICATION: PublicationData = {
   department: 'Department of Physics and Computer Science',
   affiliation: 'Dayalbagh Educational Institute, Agra, India',
   summary:
-    'Can a visitor find a faculty office by name and get walking directions in the same app? We connected a searchable directory to a campus map and compared two ways to find a route. In the test reported in Table 10, A* reached the same route cost as Dijkstra while exploring 1,855 fewer cells.',
+    'Can a visitor find a faculty office by name and get walking directions in the same app? I connected a searchable directory to a campus map and compared two ways to find a route. In the test reported in Table 10, A* reached the same route cost as Dijkstra while exploring 1,855 fewer cells.',
   keywords: [
     'Campus Navigation',
     'Digital Maps',
@@ -198,7 +207,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     domain: 'Web & GIS',
     status: 'Completed',
     period: 'July 2025 – 2026',
-    role: 'Full-stack developer and co-author',
+    role: 'Creator, designer and sole developer',
     tone: 'sky',
     hasPaper: true,
     summary:
@@ -206,7 +215,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     problem:
       'A visitor looking for a lecturer needs both an office number and a route to it. A printed campus map cannot look up the lecturer or reroute the visitor when a footpath closes.',
     approach:
-      'We stored the walkable campus grid, building coordinates and room records in MongoDB Atlas. Dijkstra prioritizes the distance travelled so far. A* also estimates the remaining distance to the destination. We ran both on the same weighted graph and excluded the same closed paths.',
+      'I stored the walkable campus grid, building coordinates and room records in MongoDB Atlas. Dijkstra prioritizes the distance travelled so far. A* also estimates the remaining distance to the destination. I ran both on the same weighted graph and excluded the same closed paths.',
     features: [
       'Shortest-path routing via A* and Dijkstra with dynamic restricted-zone and temporary-closure avoidance',
       'Quick Find search across buildings, classrooms, labs, and administrative offices',
@@ -239,16 +248,15 @@ export const PROJECTS: ProjectCaseStudy[] = [
       {
         challenge: 'How do both searches handle a closed path?',
         solution:
-          'We stored closures with the path graph. Both algorithms read the same blocked cells before searching, so changing the map requires a single update.',
+          'I stored closures with the path graph. Both algorithms read the same blocked cells before searching, so changing the map requires a single update.',
       },
       {
         challenge: 'What makes the comparison fair?',
         solution:
-          'We fixed the endpoints, walkable cells and movement costs. Counting visited cells alongside elapsed time helps distinguish changes in search behavior from timing differences between runs.',
+          'I fixed the endpoints, walkable cells and movement costs. Counting visited cells alongside elapsed time helps distinguish changes in search behavior from timing differences between runs.',
       },
     ],
-    contribution:
-      'I helped design the MongoDB collections, wrote routing and map interface code, and benchmarked the two search algorithms with my co-authors.',
+    contribution: 'I independently conceived, designed, developed and tested CampusNav.',
     learnings: [
       'Translating real-world geographic data from QGIS into clean graph representations',
       'Empirical benchmarking and reproducible comparison of heuristic vs uninformed search',
@@ -325,140 +333,80 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     slug: 'intelligent-audio-separation',
     index: '03',
-    shortTitle: 'Audio Separation',
-    title: 'Intelligent Audio Separation & Signal Processing',
-    subtitle: 'Deep-Learning Vocal & Instrumental Separation',
+    title: 'Audio Engineering Suite',
+    shortTitle: 'Audio Engineering',
+    subtitle: 'Source separation and speech enhancement',
     tagline:
-      'Split a recording into vocals and instruments, then listen to each track and inspect its waveform and frequency spectrum.',
+      'Separate a mix, export isolated vocals and compare speech filters across three audio processing modules.',
     domain: 'Audio DSP',
+    period: '2026',
     status: 'Completed',
-    period: 'Nov 2026 – Dec 2026',
     role: 'Developer',
     tone: 'sage',
     summary:
-      'This browser tool pairs source separation with listening tests. A listener can locate a phrase in the original waveform, play the isolated vocal and inspect how much of that phrase remains in the accompaniment.',
+      'This project brings together three tools for inspecting and processing recordings. Two use a pretrained model to estimate vocals and accompaniment. The third uses classical signal processing to suppress noise in speech.',
     problem:
-      'A vocal track can sound clean until you isolate a passage and hear an instrument bleeding through. I wanted listeners to inspect the same passage in both tracks without leaving the browser.',
-    approach:
-      'FFmpeg converts each upload to a consistent format. Spleeter uses TensorFlow to estimate two tracks from the mix. The interface pairs playback with a waveform for timing and a spectrogram for frequency changes.',
-    features: [
-      'Deep-learning vocal and instrumental source separation powered by Spleeter & TensorFlow',
-      'Waveform visualization for side-by-side comparison of original and separated stems',
-      'Frequency spectrum analysis and spectrogram inspection for acoustic diagnostics',
-      'FFmpeg-based audio decoding and stem export workflow via Flask',
-    ],
+      'A listener might need to locate an instrument leaking into a vocal track, save a clean take for editing or hear whether filtering has distorted a spoken phrase. Each task needs a different way to inspect the result.',
     objectives: [
-      'Separate a mixed recording into two playable stems.',
-      'Let listeners locate and inspect artifacts in the same passage.',
-    ],
-    architecture: [
-      ['Flask + FFmpeg', 'Decode the incoming file'],
-      ['Spleeter', 'TensorFlow inference'],
-      [
-        ['Vocal stem', 'Voice estimate'],
-        ['Backing stem', 'Accompaniment estimate'],
-      ],
-      ['Review interface', 'Playback, waveform and spectrum'],
-    ],
-    workflow: [
-      ['Upload a mix', 'Select a recording and let FFmpeg standardize the input.'],
-      ['Separate', 'Run the two-stem model on the decoded samples.'],
-      ['Inspect a passage', 'Use the waveform to locate a phrase and listen to each stem.'],
-      ['Compare and export', 'Check frequency changes in the spectrogram and save the tracks.'],
-    ],
-    outcome:
-      'Listeners can compare a vocal phrase with the original mix and check the backing track for residual voice. The waveform shows when an event occurs, while the spectrogram shows which frequencies are present. Neither view alone establishes separation quality.',
-    challenges: [
-      {
-        challenge: 'Why decode before running the model?',
-        solution:
-          'Recordings can arrive with different codecs and sample rates. I used FFmpeg as a single conversion step so the model always receives a consistent sample representation.',
-      },
-      {
-        challenge: 'When does a listener need a frequency view?',
-        solution:
-          'The waveform is useful for locating a beat or pause. A spectrogram adds frequency detail over time, which helps identify faint notes that are hard to distinguish by amplitude alone.',
-      },
+      'Compare a mix and its separated stems at the same point in time.',
+      'Make local export reproducible and let listeners judge the effects of two speech filters.',
     ],
     contribution:
-      'I built the Flask upload service and connected FFmpeg to Spleeter. I also built the playback and visualization tools for comparing the original recording with the separated tracks.',
-    learnings: [
-      'Integrating deep-learning inference models into responsive web services',
-      'Practical audio preprocessing with FFmpeg and stem verification via spectrograms',
-      'Balancing compute-heavy backend workflows with clear user feedback',
-    ],
-    stack: ['Python', 'Spleeter', 'TensorFlow', 'Flask', 'FFmpeg'],
-  },
-  {
-    slug: 'speech-enhancement-system',
-    index: '04',
-    title: 'Speech Enhancement & Audio Engineering System',
-    shortTitle: 'Speech Enhancement',
-    subtitle: 'Spectral Subtraction & Wiener Filtering',
-    tagline:
-      'Listen to noisy speech before and after filtering. Compare spectral subtraction with a Wiener filter on the same recording.',
-    domain: 'Audio DSP',
-    status: 'Academic Project',
-    period: 'Academic Project',
-    role: 'Developer',
-    tone: 'ivory',
-    summary:
-      'A listening workspace for comparing two approaches to speech denoising. It keeps the source recording available alongside both filtered versions, so the listener can judge the same syllable across all three signals.',
-    problem:
-      'A filter can reduce background hiss and leave a metallic ringing sound behind. I wanted to hear that trade-off while studying the equations for each filter.',
-    approach:
-      'I used the same input for two filtering paths. Spectral subtraction removes an estimate of the background spectrum. The decision-directed Wiener filter uses the previous estimate of clean speech to adjust the gain in each frequency band. The React client plays the returned signals with the Web Audio API.',
+      'I built the Flask upload and playback tools, integrated Spleeter and FFmpeg, and implemented the speech filters and their React comparison interface.',
     features: [
-      'Spectral Subtraction implementation for baseline stationary noise reduction',
-      'Decision-Directed Wiener Filtering for smoother speech enhancement and artifact reduction',
-      'Web Audio API integration for real-time listening and before/after inspection',
-      'Audio analysis and evaluation workflows across noisy and enhanced speech signals',
-    ],
-    objectives: [
-      'Apply both filters to identical speech samples.',
-      'Make the trade-off between noise suppression and audible distortion easy to hear.',
+      'Waveform, spectrum and spectrogram inspection',
+      'Local vocal and accompaniment WAV downloads',
+      'Spectral subtraction and decision-directed Wiener filtering',
+      'Browser playback of original and processed speech',
     ],
     architecture: [
-      ['React + Web Audio', 'Noisy speech input'],
-      ['Flask / Express', 'Processing requests'],
+      ['Input', 'Music or noisy speech'],
+      ['Module choice', 'Select the recording task'],
       [
-        ['Subtraction', 'Remove estimated noise'],
-        ['Wiener filter', 'Adjust spectral gain'],
+        ['Music processing', 'FFmpeg and Spleeter'],
+        ['Speech processing', 'Subtraction or Wiener filter'],
       ],
-      ['Evaluation view', 'Listen and compare spectra'],
+      ['Review', 'Playback, analysis or WAV export'],
     ],
     workflow: [
-      ['Load speech', 'Choose a noisy clip and listen for a quiet gap between words.'],
-      ['Run both filters', 'Process the same input with each algorithm.'],
-      ['Listen again', 'Compare the residual hiss and the tone of each consonant.'],
-      ['Inspect the signal', 'Check the frequency view for changes around the same passage.'],
+      ['Choose a task', 'Inspect a mix, extract vocals or reduce speech noise.'],
+      ['Load a clip', 'Select the original recording in the relevant module.'],
+      ['Process', 'Run source separation for music or compare both filters on the same speech.'],
+      ['Check the result', 'Listen for leakage or ringing and export stems when needed.'],
     ],
-    outcome:
-      'The comparison tool makes it possible to hear when quieter background noise comes at the expense of speech detail. Choosing a filter depends on the recording and needs evaluation across more speakers and noise conditions.',
+    approach:
+      'The music modules use FFmpeg to decode audio and Spleeter to estimate two sources. Speech enhancement takes a different path. It estimates the noise spectrum and adjusts the signal in frequency bands. The diagram groups the tools by task. They run as separate implementations.',
     challenges: [
       {
-        challenge: 'Why use a second filter?',
+        challenge: 'How can a listener locate residual instruments?',
         solution:
-          'Subtracting the estimated noise can leave isolated peaks that sound like short musical tones. The decision-directed estimate smooths changes in gain across frames.',
+          'The waveform shows the timing of a phrase. The spectrogram reveals frequencies that remain in the vocal estimate. Listening to the corresponding backing track helps distinguish leakage from a vocal harmonic.',
       },
       {
-        challenge: 'Where should playback happen?',
+        challenge: 'Why compare two speech filters?',
         solution:
-          'I kept signal processing in the Java 17 and Python services. The browser decodes their output with the Web Audio API and handles listening controls, keeping the playback code independent of the filter.',
+          'Subtracting an estimated noise spectrum can leave isolated peaks that sound like metallic ringing. The decision-directed Wiener filter uses the previous clean speech estimate to smooth gain changes between frames.',
       },
     ],
-    contribution:
-      'I implemented the filters and evaluation tools, then built the React and TypeScript playback interface that connects them to the browser.',
-    learnings: [
-      'Translating mathematical DSP equations (Wiener gain, spectral subtraction) into working code',
-      'Hands-on debugging of audio artifacts and perceptual speech quality',
-      'Coordinating polyglot services across Java 17, Python, and TypeScript',
+    outcome:
+      'The music modules produce two independently playable tracks and local WAV files. The speech module lets a listener compare the same syllable across the original and two filtered versions. Quality depends on the source recording.',
+    learnings: ['Source separation', 'Digital signal processing'],
+    stack: [
+      'Python',
+      'TensorFlow',
+      'React',
+      'Flask',
+      'Spleeter',
+      'FFmpeg',
+      'TypeScript',
+      'Web Audio API',
+      'Java 17',
+      'Express',
     ],
-    stack: ['Java 17', 'Python', 'React', 'TypeScript', 'Web Audio API', 'Flask / Express'],
   },
   {
     slug: 'anti-fingerprinting-traffic-morpher',
-    index: '05',
+    index: '04',
     title: 'Anti-Fingerprinting Traffic Morpher',
     shortTitle: 'Traffic Morpher',
     subtitle: 'Network traffic analysis prototype',
@@ -470,6 +418,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
     role: 'Developer and researcher',
     tone: 'sky',
     liveUrl: 'https://anti-fingerprinting.hatchable.site',
+    requiresLogin: true,
     summary:
       'A Python networking prototype for comparing packet size and timing distributions across two versions of a traffic sample.',
     problem:
@@ -525,68 +474,10 @@ export const PROJECTS: ProjectCaseStudy[] = [
     stack: ['Python', 'Asyncio', 'SOCKS5', 'Networking', 'Traffic Analysis'],
   },
   {
-    slug: 'vocal-separate',
-    index: '06',
-    title: 'Vocal Separate',
-    subtitle: 'Local Music Stem Separation Tool',
-    tagline:
-      'Split a song into vocal and backing tracks on your own computer. Download each part as a separate WAV file.',
-    domain: 'Audio DSP',
-    status: 'Completed',
-    period: 'Local Tool',
-    role: 'Developer',
-    tone: 'sage',
-    summary:
-      'Vocal Separate is a local utility for producing two editable audio files. Its focus is repeatable installation and export. The companion Audio Separation project explores waveform and frequency analysis.',
-    problem:
-      'Running pretrained source-separation models repeatedly on local audio files can be fragile due to TensorFlow and Python version conflicts.',
-    approach:
-      'The browser submits a file to a Flask process running on the same computer. FFmpeg decodes the samples into PCM. Spleeter estimates the voice and accompaniment, and Flask exposes each WAV file as a separate download.',
-    features: [
-      'Focused single-purpose workflow for vocal and instrumental stem extraction',
-      'Reproducible environment pinned to Python 3.10, Spleeter 2.4, and TensorFlow 2.9.3',
-      'FFmpeg audio decoding and straightforward local output downloads',
-    ],
-    objectives: [
-      'Make the local runtime reproducible across installations.',
-      'Produce two downloadable WAV files without uploading audio to a remote service.',
-    ],
-    architecture: [
-      ['Local Flask app', 'Select a file on this machine'],
-      ['FFmpeg', 'Decode samples to PCM'],
-      ['Spleeter 2.4', 'TensorFlow 2.9.3'],
-      [
-        ['Vocals', 'Voice WAV'],
-        ['Backing track', 'Instrumental WAV'],
-      ],
-    ],
-    workflow: [
-      ['Launch locally', 'Start the Flask tool in its pinned Python environment.'],
-      ['Choose audio', 'Select an input on the same computer.'],
-      ['Process', 'Decode the mix and run the local two-stem model.'],
-      ['Save both files', 'Download the two WAV outputs separately for use in an editor.'],
-    ],
-    outcome:
-      'Once the dependencies and model files are available locally, a user can repeat the separation workflow without a hosted service. The pinned runtime makes setup predictable, although future upgrades require compatibility testing.',
-    challenges: [
-      {
-        challenge: 'Why pin the runtime?',
-        solution:
-          'A change to Python can affect which TensorFlow builds are available. I fixed Python at 3.10, Spleeter at 2.4 and TensorFlow at 2.9.3 to make the environment easier to reproduce.',
-      },
-    ],
-    contribution:
-      'I specified the Python environment, built the Flask interface and wired the decoder, model and download steps together.',
-    learnings: [
-      'Dependency pinning for reproducible ML/audio tooling on Windows and Linux',
-      'Shipping practical offline utilities with minimal UI friction',
-    ],
-    stack: ['Python 3.10', 'Spleeter 2.4', 'TensorFlow 2.9.3', 'Flask', 'FFmpeg'],
-  },
-  {
     slug: 'ocean-navigation-visualizer',
+    liveUrl: 'https://dynamic-ocean-pathfinding-visualizer.vercel.app/',
     githubUrl: 'https://github.com/Agam0795/Dynamic-Ocean-Pathfinding-Visualizer-',
-    index: '07',
+    index: '05',
     title: 'Ocean Navigation Visualizer',
     shortTitle: 'Ocean Navigation',
     subtitle: 'Interactive maritime pathfinding simulator',
@@ -649,7 +540,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   },
   {
     slug: 'anti-doping-education-platform',
-    index: '08',
+    index: '06',
     title: 'Anti-Doping Education Platform',
     shortTitle: 'Anti-Doping Education',
     subtitle: 'Smart India Hackathon · Team Tech Tornadoes',
@@ -711,7 +602,7 @@ export const PROJECTS: ProjectCaseStudy[] = [
   {
     slug: 'smart-automated-irrigation',
     githubUrl: 'https://github.com/Agam0795/Smart-Automated-Irrigation-System',
-    index: '09',
+    index: '07',
     demoUrl:
       'https://github.com/Agam0795/Smart-Automated-Irrigation-System/blob/main/Automatic%20plant%20watering%20systems%20(2).mp4',
     title: 'Smart Automated Irrigation System',
@@ -778,27 +669,45 @@ export const PROJECTS: ProjectCaseStudy[] = [
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'languages',
-    title: 'Programming Languages',
-    skills: ['Java', 'C', 'C++', 'Python', 'R'],
+    title: 'Programming languages',
+    skills: ['Java', 'C', 'C++', 'Python', 'R', 'JavaScript', 'TypeScript'],
   },
   {
     id: 'web',
-    title: 'Web Development',
-    skills: ['HTML', 'CSS', 'JavaScript', 'React.js', 'Next.js', 'TypeScript', 'Node.js', 'Flask'],
+    title: 'Web & frameworks',
+    skills: ['HTML', 'CSS', 'React.js', 'Next.js', 'Node.js', 'Flask', 'Express', 'Web Audio API'],
   },
   {
     id: 'databases',
-    title: 'Databases & Tools',
-    skills: ['Firebase', 'MongoDB', 'MySQL', 'PostgreSQL', 'Git', 'Linux/Shell', 'QGIS'],
+    title: 'Databases',
+    skills: ['MongoDB Atlas', 'MySQL', 'PostgreSQL', 'Firebase'],
+  },
+  {
+    id: 'tools',
+    title: 'Development tools',
+    skills: ['Git', 'Linux / Shell', 'QGIS', 'Arduino', 'FFmpeg'],
   },
   {
     id: 'ai',
-    title: 'Data Science & AI/ML',
-    skills: ['Pandas', 'NumPy', 'Scikit-learn', 'TensorFlow', 'Google Gemini', 'OpenRouter'],
+    title: 'Data science & AI/ML',
+    skills: [
+      'Data cleaning',
+      'Data analysis',
+      'Preprocessing',
+      'SVM',
+      'KNN',
+      'Pandas',
+      'NumPy',
+      'Scikit-learn',
+      'TensorFlow',
+      'Google Gemini',
+      'OpenRouter',
+      'Spleeter',
+    ],
   },
   {
     id: 'cs',
-    title: 'Computer Science Fundamentals',
+    title: 'CS fundamentals',
     skills: [
       'Data Structures & Algorithms',
       'OOP',
@@ -822,6 +731,7 @@ export const EDUCATION: EducationItem[] = [
     location: 'Agra, India',
     period: 'Expected completion: May 2027',
     current: true,
+    score: 'Current CGPA 7.3',
     highlights: [
       'Co-authored a campus navigation research paper comparing A* and Dijkstra routing.',
       'Active project focus across full-stack web engineering, applied AI, DSP, and systems.',
@@ -971,6 +881,8 @@ export function projectPath(slug: ProjectSlug) {
   return '/projects/' + slug + '/';
 }
 
+export const audioAliases = ['speech-enhancement-system', 'vocal-separate'];
 export function getProjectBySlug(slug: string): ProjectCaseStudy | undefined {
+  if (audioAliases.includes(slug)) slug = 'intelligent-audio-separation';
   return PROJECTS.find((p) => p.slug === slug);
 }

@@ -2,6 +2,19 @@ import type { SocialLink } from '../data/portfolio';
 
 export function SocialIcon({ id, className = 'h-4 w-4' }: { id: SocialLink['id']; className?: string }) {
   switch (id) {
+    case 'whatsapp':
+      return (
+        <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">
+          <path
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.9"
+            strokeLinejoin="round"
+            d="M2 22l1.45-5.2A9.85 9.85 0 1 1 7 20.65Z"
+          />
+          <path d="M8.4 6.7c-.5 0-1.8 1.1-1.8 2.8 0 1.5 1.2 3.3 2.7 4.8 1.5 1.6 4.2 3 5.8 3 1.2 0 2.7-.9 2.8-2.4 0-.4-.1-.5-.4-.7l-2.5-1.2c-.3-.1-.5-.1-.7.2l-1.1 1.3c-.2.2-.4.2-.7.1a8.5 8.5 0 0 1-3.4-3.2c-.2-.3-.1-.5.1-.7l.9-1.1c.1-.2.1-.4 0-.7l-.9-2c-.2-.3-.5-.2-.8-.2Z" />
+        </svg>
+      );
     case 'github':
       return (
         <svg viewBox="0 0 24 24" fill="currentColor" className={className} aria-hidden="true">

@@ -1,9 +1,9 @@
 import { PROFILE, PUBLICATION, SOCIAL_LINKS, JOURNEY, PROJECTS } from '../data/portfolio';
 
 const highlights = [
-  'Mapped campus paths in QGIS and implemented A* and Dijkstra routing around blocked paths. Connected building and staff search to MongoDB Atlas and helped build the route comparison interface.',
+  'Conceived, designed and built CampusNav independently. Mapped paths in QGIS, connected staff search to MongoDB Atlas and benchmarked A* and Dijkstra routing around closures.',
   'Built a multilingual editor with Next.js and TypeScript. Integrated OpenRouter with paper context and writing personas, and implemented authentication and persistent histories in MongoDB.',
-  'Built a Flask application that separates vocals from instrumentals with Spleeter and TensorFlow. Standardized uploads with FFmpeg and added waveform and spectrogram views for comparing tracks.',
+  'Built three modules for audio analysis, WAV export and speech enhancement. Integrated Spleeter and FFmpeg with Flask and compared spectral subtraction with Wiener filtering.',
 ];
 
 export function ResumeContent() {

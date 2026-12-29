@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="440" height="614" viewBox="0 0 440 614" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="paper" x2=".72" y2="1">
+      <stop stop-color="#e2eff9"/>
+      <stop offset=".38" stop-color="#f8fafc"/>
+      <stop offset=".72" stop-color="#edf3fe"/>
+      <stop offset="1" stop-color="#fcf3ef"/>
+    </linearGradient>
+    <pattern id="wave" width="60" height="32" patternUnits="userSpaceOnUse">
+      <g stroke="#6581b8" stroke-width=".6" fill="none">
+        <path id="warp" d="M0 16Q15 -11 30 16T60 16 M0 16Q15 43 30 16T60 16"/>
+        <use xlink:href="#warp" x="-10"/><use xlink:href="#warp" x="50"/>
+        <use xlink:href="#warp" x="-20"/><use xlink:href="#warp" x="40"/>
+      </g>
+    </pattern>
+    <g id="arc">
+      <ellipse rx="95" ry="54"/>
+      <ellipse rx="95" ry="54" transform="rotate(4)"/>
+      <ellipse rx="95" ry="54" transform="rotate(8)"/>
+      <ellipse rx="95" ry="54" transform="rotate(12)"/>
+      <ellipse rx="95" ry="54" transform="rotate(16)"/>
+    </g>
+    <g id="wheel" fill="none" stroke="#417bb0" stroke-width=".65">
+      <use xlink:href="#arc"/><use xlink:href="#arc" transform="rotate(20)"/>
+      <use xlink:href="#arc" transform="rotate(40)"/><use xlink:href="#arc" transform="rotate(60)"/>
+      <use xlink:href="#arc" transform="rotate(80)"/><use xlink:href="#arc" transform="rotate(100)"/>
+      <use xlink:href="#arc" transform="rotate(120)"/><use xlink:href="#arc" transform="rotate(140)"/>
+      <use xlink:href="#arc" transform="rotate(160)"/>
+    </g>
+  </defs>
+  <rect width="440" height="614" fill="url(#paper)"/>
+  <path d="M0 0H440V66H0Z M0 588H440V614H0Z" fill="url(#wave)" opacity=".26"/>
+  <path d="M0 65H440 M0 68H440 M0 585H440" fill="none" stroke="#5789be" opacity=".45"/>
+  <use xlink:href="#wheel" transform="translate(376 173) scale(1.43)" opacity=".1"/>
+  <use xlink:href="#wheel" transform="translate(85 371) scale(1.21)" opacity=".11"/>
+  <use xlink:href="#wheel" transform="translate(77 59) scale(.57)" opacity=".36"/>
+  <use xlink:href="#wheel" transform="translate(365 444) scale(.97)" opacity=".15"/>
+  <path d="M16 88V537 M424 88V537" stroke="#6387b5" stroke-width="2.5" stroke-linecap="round" stroke-dasharray=".1 6" opacity=".46"/>
+</svg>

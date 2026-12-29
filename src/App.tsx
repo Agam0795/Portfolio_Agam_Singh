@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDown,
@@ -10,10 +11,10 @@ import {
   Mail,
   MapPin,
   Phone,
-
   Braces,
   PanelsTopLeft,
   Database,
+  Wrench,
   BrainCircuit,
   Network,
   BookOpen,
@@ -23,6 +24,9 @@ import {
 } from 'lucide-react';
 import { Navbar } from './components/Navbar';
 import { SocialIcon } from './components/SocialIcon';
+import { Studio, Rosette } from './components/Studio';
+import { Exhibit } from './components/Exhibits';
+import { Journey } from './components/Journey';
 import { ProjectVisual } from './components/ProjectVisuals';
 import { ResumeContent } from './components/ResumeContent';
 import { ProjectPage } from './pages/ProjectPage';
@@ -37,8 +41,8 @@ import {
   SOCIAL_LINKS,
   getProjectBySlug,
   projectPath,
-
   type ProjectSlug,
+  type ProjectCaseStudy,
 } from './data/portfolio';
 
 const strengths: { title: string; text: string; link: string; slug: ProjectSlug }[] = [
@@ -65,34 +69,34 @@ const strengths: { title: string; text: string; link: string; slug: ProjectSlug 
 function Hero() {
   return (
     <section className="hero wrap" aria-labelledby="name">
-      <div>
+      <div className="identity">
         <div className="meta">
           <span className="available">Open to internships</span>
           <span className="location">
-            <MapPin size={16} /> {PROFILE.location}
+            <MapPin size={15} />
+            {PROFILE.location}
           </span>
         </div>
         <h1 id="name">
-          Agam Singh<span>.</span>
+          Agam <em>Singh</em>
+          <span>.</span>
         </h1>
         <p className="role">{PROFILE.titleLine}</p>
-        <p className="intro">
-          I build <strong>web applications, machine learning tools and signal processing systems</strong>. My work spans Java, C++, Python and TypeScript, from database-backed APIs to campus routing algorithms. I’m studying computer science at DEI, Agra, graduating in May 2027.
+        <p className="degree-line">
+          <GraduationCap size={20} aria-hidden="true" />
+          {PROFILE.degree} <span>·</span> <span className="sr-only">Expected</span>{' '}
+          {PROFILE.expectedGraduation}
         </p>
         <div className="actions">
           <a href="#projects" className="btn primary">
             View Projects <ArrowDown size={18} />
           </a>
-<a href="#skills" className="btn secondary">Technical Skills</a>
+          <a href="#skills" className="skill-action">
+            Technical Skills <ArrowDown size={16} />
+          </a>
         </div>
       </div>
-      <img
-        className="studio"
-        src="/agra-studio.webp"
-        alt="Illustration of a coding desk overlooking the Taj Mahal in Agra"
-        width="1536"
-        height="1024"
-      />
+      <Studio />
     </section>
   );
 }
@@ -137,104 +141,68 @@ function WhyMe() {
   );
 }
 
+function ProjectEntry({ project: p, index }: { project: ProjectCaseStudy; index: number }) {
+  const isLead = index === 0;
+  const layout = isLead ? 'lead-project' : index <= 2 ? 'spread' : 'catalogue';
+  return (
+    <article className={'feature ' + layout}>
+      <div className="project-art">
+        {index <= 2 ? <Exhibit slug={p.slug} /> : <ProjectVisual slug={p.slug} />}
+      </div>
+      <div className="feature-info">
+        <div className="eyebrow">
+          <span>{p.index}</span>
+          {isLead ? 'Solo project · Research' : p.domain}
+        </div>
+        <h3>
+          <a href={projectPath(p.slug)}>
+            {p.shortTitle ?? p.title}
+            <ArrowUpRight aria-hidden="true" />
+          </a>
+        </h3>
+        <p>{p.tagline}</p>
+        {isLead && (
+          <div className="finding">
+            <strong>{PUBLICATION.benchmarks.fewerCellsPct}</strong>
+            <span>fewer cells explored by A* on the benchmark route</span>
+          </div>
+        )}
+        <ul className="tags" aria-label="Core technologies">
+          {p.stack
+            .filter((t) => !['HTML', 'CSS', 'Networking', 'Traffic Analysis'].includes(t))
+            .slice(0, isLead ? 5 : 4)
+            .map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
+
 function Projects() {
   return (
     <section id="projects" className="wrap block-section">
       <div className="section-row">
         <h2>Projects</h2>
-        <span className="eyebrow">{PROJECTS.length} case studies</span>
+        <span className="eyebrow">
+          <Rosette /> {String(PROJECTS.length).padStart(2, '0')} case studies
+        </span>
       </div>
       <div className="gallery">
-        {PROJECTS.map((p) => (
-          <article key={p.slug} className="feature">
-            <ProjectVisual slug={p.slug} />
-            <div className="feature-info">
-              <div className="eyebrow">
-                <span>{p.index}</span>
-                {p.hasPaper ? 'Co-authored research' : p.domain}
-              </div>
-              <h3>
-                <a href={projectPath(p.slug)}>
-                  {p.shortTitle ?? p.title}
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              </h3>
-              <p>{p.tagline}</p>
-              {p.hasPaper && (
-                <div className="finding">
-                  <strong>{PUBLICATION.benchmarks.fewerCellsPct}</strong>
-                  <span>fewer cells explored by A* at the same route cost in our test</span>
-                </div>
-              )}
-              <ul className="tags" aria-label="Key technologies">
-                {p.stack
-                  .filter((t) => !['HTML', 'CSS'].includes(t))
-                  .slice(0, p.hasPaper ? 5 : 3)
-                  .map((t) => (
-                    <li key={t}>{t}</li>
-                  ))}
-              </ul>
-            </div>
-          </article>
+        {PROJECTS.map((project, index) => (
+          <ProjectEntry key={project.slug} project={project} index={index} />
         ))}
       </div>
     </section>
   );
 }
 
-const milestones = [
- ['2019 – 2021','High school foundations','I completed Class 10 at R.E.I. Intermediate College in Agra, studying mathematics and science.'],
-  [
-    '2021 – 2023',
-    'Computer science in Agra',
-    'I studied computer science alongside physics, chemistry and mathematics at R.E.I. Intermediate College.',
-  ],
-  [
-    '2023 – 2024',
-    'From sensors to software',
-    'I built an irrigation controller that turns soil readings into pump decisions. At CodSoft, I moved into web development with JavaScript.',
-  ],
-  [
-    '2025',
-    'Machine learning and pathfinding',
-    'I studied customer feedback during my ML internship and built an ocean simulator to experiment with the cost of different routes.',
-  ],
-  [
-    '2025 – 2026',
-    'Research on my own campus',
-    'Our CampusNav team mapped walking paths, linked them to a staff directory and compared two search algorithms. I co-authored the paper.',
-  ],
-  [
-    '2026',
-    'Writing and audio tools',
-    'I built Kalam AI for multilingual drafting, then connected a source separation model to a browser interface for inspecting audio.',
-  ],
-  [
-    'May 2027 · Expected',
-    'B.Sc. (Hons.) Computer Science',
-    'I’m working toward my degree at Dayalbagh Educational Institute in Agra and looking for an internship in full-stack development or AI.',
-  ],
-];
-
-function MyJourney() {
-  return (
-    <section id="journey" className="wrap block-section">
-      <h2>My <em>Journey</em></h2>
-      <ol>
-        {milestones.map(([date, title, story]) => (
-          <li key={date}>
-            <span className="eyebrow">{date}</span>
-            <div><h3>{title}</h3><p>{story}</p></div>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
 const icons = {
   languages: Braces,
   web: PanelsTopLeft,
   databases: Database,
+  tools: Wrench,
   ai: BrainCircuit,
   cs: Network,
 };
@@ -273,7 +241,7 @@ function Experience() {
     <section className="wrap block-section" id="experience">
       <div className="section-row">
         <h2>Experience</h2>
-        
+        <span className="eyebrow">Internships</span>
       </div>
       <ol className="timeline">
         {JOURNEY.filter((j) => j.type === 'Internship').map((j) => (
@@ -303,17 +271,42 @@ function Experience() {
   );
 }
 
-function Education(){
-return <section id="education" className="wrap block-section">
-<h2>Education</h2>
-<div className="academic">{EDUCATION.map((e,i)=><article key={e.id}>
-<div className="eyebrow"><GraduationCap size={22}/>{['Graduation','Class 12th','Class 10th'][i]}</div>
-<h3>{e.degree}</h3><p>{e.institution}, {e.location}</p>
-<strong>{e.current?'Expected '+PROFILE.expectedGraduation:e.period}</strong>
-{e.current?<p>Algorithms, databases, operating systems, software engineering and signal processing</p>:<><p>{e.board} · {e.score}</p><p>{e.highlights[0]}</p></>}
-</article>)}</div>
-<div className="coursework"><h3>Undergraduate coursework</h3>{EDUCATION[0].courseGroups.map(group=><p key={group.title}><strong>{group.title}</strong>{group.items.join(', ')}</p>)}</div>
-</section>}
+function Education() {
+  return (
+    <section id="education" className="wrap block-section">
+      <h2>Education</h2>
+      <div className="academic">
+        {EDUCATION.map((e, i) => (
+          <article key={e.id}>
+            <div className="eyebrow">
+              <GraduationCap size={22} />
+              {['Graduation', 'Class 12th', 'Class 10th'][i]}
+            </div>
+            <h3>{e.degree}</h3>
+            <p>
+              {e.institution}, {e.location}
+            </p>
+            <strong>{e.current ? 'Expected ' + PROFILE.expectedGraduation : e.period}</strong>
+            <p>
+              {e.board && e.board + ' · '}
+              {e.score}
+            </p>
+            <p>{e.highlights[0]}</p>
+          </article>
+        ))}
+      </div>
+      <div className="coursework">
+        <h3>Undergraduate coursework</h3>
+        {EDUCATION[0].courseGroups.map((group) => (
+          <p key={group.title}>
+            <strong>{group.title}</strong>
+            {group.items.join(', ')}
+          </p>
+        ))}
+      </div>
+    </section>
+  );
+}
 function Training() {
   const activities = [
     ...JOURNEY.filter((item) => item.type !== 'Internship').map((item) => ({
@@ -373,7 +366,11 @@ function Contact() {
             <h2>
               Let’s <em>talk.</em>
             </h2>
-            <p>I’m looking for an internship in full-stack development or AI engineering.</p><a className="download-resume" href="/Agam-Singh-Resume.pdf" download><Download size={17}/>Download Resume</a>
+            <p>I’m looking for an internship in full-stack development or AI engineering.</p>
+            <a className="download-resume" href="/Agam-Singh-Resume.pdf" download>
+              <Download size={17} />
+              Download Resume
+            </a>
           </div>
           <div className="contact-links">
             <div>
@@ -397,8 +394,16 @@ function Contact() {
             © {new Date().getFullYear()} {PROFILE.name}
           </span>
           {SOCIAL_LINKS.map((link) => (
-            <a href={link.href} target="_blank" rel="noreferrer" key={link.id}>
-              {link.label}
+            <a
+              href={link.href}
+              target="_blank"
+              rel="noreferrer"
+              key={link.id}
+              aria-label={link.label}
+              title={link.label}
+              className="profile-link"
+            >
+              <SocialIcon id={link.id} className="icon" />
             </a>
           ))}
           <a href="#top" aria-label="Back to top">
@@ -445,7 +450,7 @@ export default function App({ project }: { project?: ProjectCaseStudy }) {
               <WhyMe />
               <Projects />
               <Skills />
-              <MyJourney />
+              <Journey />
               <Experience />
               <Education />
               <Training />
@@ -454,7 +459,7 @@ export default function App({ project }: { project?: ProjectCaseStudy }) {
         </main>
         <Contact />
       </div>
-      {!project && (
+      {import.meta.env.DEV && !import.meta.env.SSR && location.search === '?resume-draft' && (
         <div className="print-only">
           <ResumeContent />
         </div>

@@ -6,7 +6,11 @@ import '@fontsource-variable/fraunces/standard.css';
 import '@fontsource-variable/fraunces/standard-italic.css';
 import { getProjectBySlug, projectPath } from './data/portfolio';
 import './index.css';
+import './home.css';
+import '@fontsource/anton/latin-400.css';
+import './passport.css';
 import './projects.css';
+import './exhibits.css';
 
 // Keep previously shared fragment URLs working after moving to static project pages.
 function redirectLegacyLink() {
@@ -21,6 +25,7 @@ window.addEventListener('hashchange', redirectLegacyLink);
 
 const slug = location.pathname.match(/^\/projects\/([^/]+)(?:\/(?:index\.html)?)?$/)?.[1];
 const project = slug ? getProjectBySlug(slug) : undefined;
+if (project && slug !== project.slug) location.replace(projectPath(project.slug));
 const app = (
   <StrictMode>
     <App project={project} />

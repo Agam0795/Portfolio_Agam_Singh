@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
+import { Rosette } from './Studio';
 import { NAV_LINKS } from '../data/portfolio';
 
 export function Navbar({ inProject }: { inProject: boolean }) {
@@ -13,10 +14,10 @@ export function Navbar({ inProject }: { inProject: boolean }) {
       document.getElementById(id),
     );
     function update() {
+      const edge = Math.max(0, header.current?.getBoundingClientRect().bottom ?? 90) + 55;
       let current = 'top';
       for (const section of sections) {
-        if (section && section.getBoundingClientRect().top <= (header.current?.offsetHeight ?? 90) + 55)
-          current = section.id;
+        if (section && section.getBoundingClientRect().top <= edge) current = section.id;
       }
       if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
         const target = sections.find((section) => section?.id === location.hash.slice(1));
@@ -42,7 +43,8 @@ export function Navbar({ inProject }: { inProject: boolean }) {
     <header ref={header} className="site-head">
       <div className="wrap nav-inner">
         <a className="monogram" href={home + '#top'} aria-label="AS. Agam Singh home">
-          AS<span>.</span>
+          <Rosette />
+          AS.
         </a>
         <nav id="navigation" aria-label="Main">
           {NAV_LINKS.map(({ id, label }) => (
